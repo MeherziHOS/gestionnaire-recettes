@@ -1,4 +1,6 @@
 import Header from './components/Header.jsx';
+import RecipeList from './components/RecipeList.jsx';
+
 const INITIAL_RECIPES = [
     {
         id: 1,
@@ -59,11 +61,12 @@ const INITIAL_RECIPES = [
 ];
 
 function App() {
-    console.log(INITIAL_RECIPES);
     return (
         <div>
             <Header title="Mes recettes" />
-            <main></main>
+            <main>
+                <RecipeList recipes={INITIAL_RECIPES} />
+            </main>
         </div>
     );
 }

@@ -1,0 +1,18 @@
+function RecipeCard({ recipe }) {
+    const { name, category, duration, ingredients } = recipe;
+    return (
+        <article>
+            <p>
+                {category} . {duration} min
+            </p>
+            <h2>{name}</h2>
+            <p>{ingredients.length} ingrédients</p>
+            <button type="button">Voir la recette</button>
+            <button type="button" aria-label={'Supprimer la recette & {name}'}>
+                X
+            </button>
+        </article>
+    );
+}
+
+export default RecipeCard;
