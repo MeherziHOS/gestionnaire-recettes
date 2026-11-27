@@ -3,6 +3,7 @@ import FilterBar from './components/FilterBar.jsx';
 import Header from './components/Header.jsx';
 import RecipeList from './components/RecipeList.jsx';
 import RecipeDetail from './components/RecipeDetail.jsx';
+import RecipeForm from './components/RecipeForm.jsx';
 
 const INITIAL_RECIPES = [
     {
@@ -78,6 +79,14 @@ function App() {
             setSelectedId(null);
         }
     }
+    function handleAddRecipe(newRecipe) {
+        const recipe = {
+            ...newRecipe,
+            id: Date.now(),
+        };
+
+        setRecipes((prevRecipes) => [recipe, ...prevRecipes]);
+    }
     return (
         <div>
             <Header title="Mes recettes" />
@@ -96,7 +105,7 @@ function App() {
                             {category !== 'Toutes' &&
                                 ` · ${filteredRecipes.length} dans « ${category} »`}
                         </p>
-
+                        <RecipeForm onAdd={handleAddRecipe} />
                         <RecipeList
                             recipes={filteredRecipes}
                             onSelect={setSelectedId}
