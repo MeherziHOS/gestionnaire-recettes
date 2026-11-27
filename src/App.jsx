@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import FilterBar from './components/FilterBar.jsx';
 import Header from './components/Header.jsx';
 import RecipeList from './components/RecipeList.jsx';
 
@@ -6,7 +8,7 @@ const INITIAL_RECIPES = [
         id: 1,
         name: 'Salade César',
         category: 'Entrée',
-        time: 15,
+        duration: 15,
         ingredients: ['Salade romaine', 'Parmesan', 'Croûtons'],
         steps: ['Laver la salade', 'Mélanger avec la sauce', 'Parsemer de parmesan'],
     },
@@ -61,11 +63,21 @@ const INITIAL_RECIPES = [
 ];
 
 function App() {
+    const [category, setCategory] = useState('Toutes');
+    const [recipes] = useState(INITIAL_RECIPES);
+    const filteredRecipes =
+        category === 'Toutes' ? recipes : recipes.filter((recipe) => recipe.category === category);
+
     return (
         <div>
             <Header title="Mes recettes" />
             <main>
-                <RecipeList recipes={INITIAL_RECIPES} />
+                <FilterBar category={category} onFilter={setCategory} />
+                <p>
+                    {recipes.length} recettes au total
+                    {category !== 'Toutes' && ` · ${filteredRecipes.length} dans « ${category} »`}
+                </p>
+                <RecipeList recipes={filteredRecipes} />
             </main>
         </div>
     );
