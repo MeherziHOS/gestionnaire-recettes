@@ -2,6 +2,7 @@ import { useState } from 'react';
 import FilterBar from './components/FilterBar.jsx';
 import Header from './components/Header.jsx';
 import RecipeList from './components/RecipeList.jsx';
+import RecipeDetail from './components/RecipeDetail.jsx';
 
 const INITIAL_RECIPES = [
     {
@@ -65,19 +66,29 @@ const INITIAL_RECIPES = [
 function App() {
     const [category, setCategory] = useState('Toutes');
     const [recipes] = useState(INITIAL_RECIPES);
+    const [selectedId, setSelectedId] = useState(null);
+
     const filteredRecipes =
         category === 'Toutes' ? recipes : recipes.filter((recipe) => recipe.category === category);
-
+    const selectedRecipe = recipes.find((recipe) => recipe.id === selectedId);
     return (
         <div>
             <Header title="Mes recettes" />
             <main>
-                <FilterBar category={category} onFilter={setCategory} />
-                <p>
-                    {recipes.length} recettes au total
-                    {category !== 'Toutes' && ` · ${filteredRecipes.length} dans « ${category} »`}
-                </p>
-                <RecipeList recipes={filteredRecipes} />
+                {selectedRecipe ? (
+                    <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedId(null)} />
+                ) : (
+                    <>
+                        <FilterBar category={category} onFilter={setCategory} />
+                        <p>
+                            {recipes.length} recettes au total
+                            {category !== 'Toutes' &&
+                                ` · ${filteredRecipes.length} dans « ${category} »`}
+                        </p>
+
+                        <RecipeList recipes={filteredRecipes} onSelect={setSelectedId} />
+                    </>
+                )}
             </main>
         </div>
     );
