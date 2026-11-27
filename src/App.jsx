@@ -65,18 +65,29 @@ const INITIAL_RECIPES = [
 
 function App() {
     const [category, setCategory] = useState('Toutes');
-    const [recipes] = useState(INITIAL_RECIPES);
+    const [recipes, setRecipes] = useState(INITIAL_RECIPES);
     const [selectedId, setSelectedId] = useState(null);
 
     const filteredRecipes =
         category === 'Toutes' ? recipes : recipes.filter((recipe) => recipe.category === category);
     const selectedRecipe = recipes.find((recipe) => recipe.id === selectedId);
+
+    function handleDelete(id) {
+        setRecipes((prevRecipes) => prevRecipes.filter((recipe) => recipe.id !== id));
+        if (selectedId === id) {
+            setSelectedId(null);
+        }
+    }
     return (
         <div>
             <Header title="Mes recettes" />
             <main>
                 {selectedRecipe ? (
-                    <RecipeDetail recipe={selectedRecipe} onBack={() => setSelectedId(null)} />
+                    <RecipeDetail
+                        recipe={selectedRecipe}
+                        onBack={() => setSelectedId(null)}
+                        onDelete={handleDelete}
+                    />
                 ) : (
                     <>
                         <FilterBar category={category} onFilter={setCategory} />
@@ -86,7 +97,11 @@ function App() {
                                 ` · ${filteredRecipes.length} dans « ${category} »`}
                         </p>
 
-                        <RecipeList recipes={filteredRecipes} onSelect={setSelectedId} />
+                        <RecipeList
+                            recipes={filteredRecipes}
+                            onSelect={setSelectedId}
+                            onDelete={handleDelete}
+                        />
                     </>
                 )}
             </main>

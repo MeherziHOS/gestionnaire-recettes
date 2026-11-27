@@ -1,5 +1,5 @@
-function RecipeDetail({ recipe, onBack }) {
-    const { name, category, duration, ingredients, steps } = recipe;
+function RecipeDetail({ recipe, onBack, onDelete }) {
+    const { id, name, category, duration, ingredients, steps } = recipe;
     return (
         <section>
             <button type="button" onClick={onBack}>
@@ -27,6 +27,9 @@ function RecipeDetail({ recipe, onBack }) {
                     </ul>
                 </div>
             </div>
+            <button type="button" onClick={() => onDelete(id)}>
+                Supprimer cette recette
+            </button>
         </section>
     );
 }

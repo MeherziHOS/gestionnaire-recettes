@@ -1,4 +1,4 @@
-function RecipeCard({ recipe, onSelect }) {
+function RecipeCard({ recipe, onSelect, onDelete }) {
     const { id, name, category, duration, ingredients } = recipe;
     return (
         <article>
@@ -10,7 +10,11 @@ function RecipeCard({ recipe, onSelect }) {
             <button type="button" onClick={() => onSelect(id)}>
                 Voir la recette
             </button>
-            <button type="button" aria-label={'Supprimer la recette & {name}'}>
+            <button
+                type="button"
+                onClick={() => onDelete(id)}
+                aria-label={'Supprimer la recette & {name}'}
+            >
                 X
             </button>
         </article>
