@@ -1,0 +1,32 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px #00000010;
+    padding: 20px;
+    margin: 0;
+}
+.filters {
+    display: flex;
+    gap: 10px;
+}
+
+.button {
+    background-color: white;
+    color: #1e293b;
+    border: 1px solid #454649;
+    border-radius: 20px;
+    padding: 8px 16px;
+}
+
+.active {
+    background-color: #1e293b;
+    color: white;
+}
+
+.button:hover {
+    opacity: 0.8;
+}

@@ -1,0 +1,18 @@
+.header {
+    background-color: #1e293b;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.title {
+    margin: 0;
+    font-size: 32px;
+}
+.counter {
+    color: #475569;
+    font-size: 14px;
+    margin: 15px 0 0;
+}

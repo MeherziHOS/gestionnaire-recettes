@@ -4,6 +4,7 @@ import Header from './components/Header.jsx';
 import RecipeList from './components/RecipeList.jsx';
 import RecipeDetail from './components/RecipeDetail.jsx';
 import RecipeForm from './components/RecipeForm.jsx';
+import styles from './App.module.css';
 
 const INITIAL_RECIPES = [
     {
@@ -88,9 +89,9 @@ function App() {
         setRecipes((prevRecipes) => [recipe, ...prevRecipes]);
     }
     return (
-        <div>
+        <div className={styles.app}>
             <Header title="Mes recettes" />
-            <main>
+            <main className={styles.main}>
                 {selectedRecipe ? (
                     <RecipeDetail
                         recipe={selectedRecipe}
@@ -99,12 +100,13 @@ function App() {
                     />
                 ) : (
                     <>
-                        <FilterBar category={category} onFilter={setCategory} />
-                        <p>
-                            {recipes.length} recettes au total
-                            {category !== 'Toutes' &&
-                                ` · ${filteredRecipes.length} dans « ${category} »`}
-                        </p>
+                        <FilterBar
+                            category={category}
+                            onFilter={setCategory}
+                            total={recipes.length}
+                            filteredCount={filteredRecipes.length}
+                        />
+
                         <RecipeForm onAdd={handleAddRecipe} />
                         <RecipeList
                             recipes={filteredRecipes}

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import styles from './RecipeForm.module.css';
+
 const CATEGORIES = ['Entrée', 'Plat', 'Dessert', 'Boisson'];
 
 function RecipeForm({ onAdd }) {
@@ -46,13 +48,19 @@ function RecipeForm({ onAdd }) {
         setError('');
     }
     return (
-        <details>
-            <summary>+ Ajouter une recette</summary>
+        <details className={styles.container}>
+            <summary summary className={styles.summary}>
+                + Ajouter une recette
+            </summary>
 
-            <form onSubmit={handleSubmit} noValidate>
-                {error && <p role="alert">{error}</p>}
+            <form className={styles.form} onSubmit={handleSubmit} noValidate>
+                {error && (
+                    <p className={styles.error} role="alert">
+                        {error}
+                    </p>
+                )}
 
-                <div>
+                <div className={styles.field}>
                     <label htmlFor="name">Nom de la recette *</label>
                     <input
                         id="name"
@@ -63,7 +71,7 @@ function RecipeForm({ onAdd }) {
                     />
                 </div>
 
-                <div>
+                <div className={styles.field}>
                     <label htmlFor="category">Catégorie</label>
                     <select
                         id="category"
@@ -78,7 +86,7 @@ function RecipeForm({ onAdd }) {
                     </select>
                 </div>
 
-                <div>
+                <div className={styles.field}>
                     <label htmlFor="duration">Temps en minutes *</label>
                     <input
                         id="duration"
@@ -90,7 +98,7 @@ function RecipeForm({ onAdd }) {
                     />
                 </div>
 
-                <div>
+                <div className={styles.field}>
                     <label htmlFor="ingredients">Ingrédients séparés par des virgules *</label>
                     <textarea
                         id="ingredients"
@@ -100,7 +108,7 @@ function RecipeForm({ onAdd }) {
                     />
                 </div>
 
-                <div>
+                <div className={styles.field}>
                     <label htmlFor="steps">Étapes de préparation, une par ligne *</label>
                     <textarea
                         id="steps"
@@ -110,7 +118,9 @@ function RecipeForm({ onAdd }) {
                     />
                 </div>
 
-                <button type="submit">Ajouter la recette</button>
+                <button className={styles.submit} type="submit">
+                    Ajouter la recette
+                </button>
             </form>
         </details>
     );
