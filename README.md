@@ -1,16 +1,68 @@
-# React + Vite
+# Gestionnaire de recettes React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Présentation
 
-Currently, two official plugins are available:
+Application de gestion de recettes réalisée dans le cadre de ma formation Conceptrice Développeuse d'Applications à l'AFPA.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fonctionnalités
 
-## React Compiler
+- Affichage des recettes sous forme de cartes.
+- Filtrage par catégorie.
+- Compteur de recettes total et filtré.
+- Consultation du détail d'une recette.
+- Ajout de recettes avec validation du formulaire.
+- Suppression de recettes.
+- Interface responsive et accessible au clavier.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies utilisées
 
-## Expanding the ESLint configuration
+- React
+- JavaScript
+- Vite
+- HTML5
+- CSS Modules
+- ESLint
+- Prettier
+- Git et GitHub
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Installation
+
+Cloner le dépôt :
+
+```bash
+git clone https://github.com/MeherziHOS/gestionnaire-recettes.git
+cd gestionnaire-recettes
+npm install
+npm run dev
+```
+
+## Commandes disponibles
+
+| Commande             | Description                            |
+| -------------------- | -------------------------------------- |
+| npm run dev          | Démarrer le serveur de développement   |
+| npm run build        | Générer la version de production       |
+| npm run preview      | Prévisualiser la version de production |
+| npm run lint         | Vérifier la qualité du code            |
+| npm run format       | Formater le code                       |
+| npm run format:check | Vérifier le formatage                  |
+
+## Notions React mises en pratique
+
+- Composants fonctionnels
+- Props et déstructuration
+- Gestion des états avec useState
+- Rendu conditionnel
+- Formulaires contrôlés
+- Communication entre composants
+- Mise à jour immuable des tableaux
+
+## Gestion des données
+
+Les recettes sont conservées dans les états React. Elles sont réinitialisées lors de l'actualisation de la page.
+
+Aucune API ni base de données n'est utilisée.
+
+## Contexte
+
+Projet pédagogique réalisé dans le cadre de l'apprentissage des fondamentaux de React.
